@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DBCC.LoginPage" Title="DBCC · Acceso" NavigationPage.HasNavigationBar="False">
+ <ScrollView><VerticalStackLayout Padding="28,45" Spacing="16" MaximumWidthRequest="490" HorizontalOptions="Center">
+ <Label Text="VA DIGITAL SOLUTIONS" FontSize="13" TextColor="#008B9B" CharacterSpacing="2" />
+ <Label Text="DBCC" FontSize="56" FontAttributes="Bold" TextColor="#82091E" />
+ <Label Text="Digital Business Club Chatbot" FontSize="21" FontAttributes="Bold" />
+ <Label Text="Organiza las actividades, los eventos y la participación del club." />
+ <Border BackgroundColor="White" Stroke="#E0E3EA" Padding="22" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="12">
+ <Label Text="Iniciar sesión" FontSize="23" FontAttributes="Bold" />
+ <Label Text="Usuario" /><Entry x:Name="UsuarioEntry" Placeholder="Escribe tu usuario" AutomationId="UsuarioEntry" />
+ <Label Text="Contraseña" /><Entry x:Name="ClaveEntry" IsPassword="True" Placeholder="Escribe tu contraseña" AutomationId="ClaveEntry" />
+ <Button x:Name="EntrarButton" Text="Iniciar sesión" Clicked="OnEntrar" AutomationId="EntrarButton" />
+ <Label x:Name="Mensaje" TextColor="#82091E" AutomationId="MensajeLogin" />
+ </VerticalStackLayout></Border>
+ <Label Text="Demostración académica: admin / Admin123" FontSize="13" />
+ <Label Text="SQLite local · Windows y Android" FontSize="13" TextColor="#64748B" />
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

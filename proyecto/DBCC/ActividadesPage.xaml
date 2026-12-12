@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DBCC.ActividadesPage" Title="DBCC · Actividades" SizeChanged="OnSizeChanged">
+<Grid Padding="20" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+ <Label Text="Actividades" FontSize="28" FontAttributes="Bold" />
+ <SearchBar x:Name="Buscar" Grid.Row="1" Placeholder="Buscar por texto" TextChanged="OnBuscar" />
+ <Grid x:Name="Paneles" Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="*" ColumnSpacing="18" RowSpacing="12">
+  <Grid x:Name="ListaPanel" RowDefinitions="Auto,*" RowSpacing="10">
+   <Label x:Name="Conteo" Text="Registros" FontAttributes="Bold" />
+   <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnSeleccionar">
+    <CollectionView.EmptyView><Label Text="No hay registros para mostrar." Padding="10" /></CollectionView.EmptyView>
+    <CollectionView.ItemTemplate><DataTemplate><Border Margin="0,0,0,8" Padding="14" BackgroundColor="White" Stroke="#DFE4EB" StrokeShape="RoundRectangle 10"><VerticalStackLayout Spacing="4"><Label Text="{Binding Titulo}" FontAttributes="Bold" /><Label Text="{Binding Estado}" FontSize="13" /><Label Text="{Binding Id, StringFormat='Registro #{0}'}" FontSize="12" TextColor="#64748B" /></VerticalStackLayout></Border></DataTemplate></CollectionView.ItemTemplate>
+   </CollectionView>
+  </Grid>
+  <ScrollView x:Name="FormularioPanel" Grid.Column="1"><VerticalStackLayout Spacing="7" Padding="0,0,6,20">
+   <Label x:Name="TituloFormulario" Text="Nuevo registro" FontSize="20" FontAttributes="Bold" />
+   <Label Text="Título de la actividad" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FTitulo" Placeholder="Título de la actividad" /><Label Text="Descripción" FontAttributes="Bold" FontSize="13" /><Editor x:Name="FDescripcion" Placeholder="Descripción" HeightRequest="90" /><Label Text="Categoria" FontAttributes="Bold" FontSize="13" /><Picker x:Name="FCategoria" Title="Categoria"><Picker.Items><x:String>Marketing</x:String><x:String>Eventos</x:String><x:String>Otro</x:String></Picker.Items></Picker><Label Text="Responsable" FontAttributes="Bold" FontSize="13" /><Picker x:Name="FMiembroId" Title="Seleccionar responsable" ItemDisplayBinding="{Binding Nombre}" /><Label Text="Equipo o comité" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FEquipo" Placeholder="Equipo o comité" /><Label Text="Estado" FontAttributes="Bold" FontSize="13" /><Picker x:Name="FEstado" Title="Estado"><Picker.Items><x:String>Pendiente</x:String><x:String>En progreso</x:String><x:String>Completada</x:String></Picker.Items></Picker><Label Text="Prioridad" FontAttributes="Bold" FontSize="13" /><Picker x:Name="FPrioridad" Title="Prioridad"><Picker.Items><x:String>Alta</x:String><x:String>Media</x:String><x:String>Baja</x:String></Picker.Items></Picker><Label Text="Fecha límite" FontAttributes="Bold" FontSize="13" /><DatePicker x:Name="FFechaLimite" Format="dd/MM/yyyy" /><Label Text="Progreso de 0 a 100" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FProgreso" Placeholder="Progreso de 0 a 100" Keyboard="Numeric" /><Label Text="Enlace HTTPS al recurso" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FEnlaceRecurso" Placeholder="Enlace HTTPS al recurso" /><Label Text="Fijar actividad" FontAttributes="Bold" FontSize="13" /><Switch x:Name="FFijada" HorizontalOptions="Start" OnColor="#008B9B" />
+   <Label x:Name="Mensaje" TextColor="#82091E" />
+   <Button Text="Guardar" Clicked="OnGuardar" /><Button Text="Nuevo / limpiar" BackgroundColor="#008B9B" Clicked="OnNuevo" />
+   <Button Text="Eliminar seleccionado" BackgroundColor="#455465" Clicked="OnEliminar" />
+  </VerticalStackLayout></ScrollView>
+ </Grid>
+</Grid></ContentPage>

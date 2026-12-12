@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DBCC.EventosPage" Title="DBCC · Eventos" SizeChanged="OnSizeChanged">
+<Grid Padding="20" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+ <Label Text="Eventos" FontSize="28" FontAttributes="Bold" />
+ <SearchBar x:Name="Buscar" Grid.Row="1" Placeholder="Buscar por texto" TextChanged="OnBuscar" />
+ <Grid x:Name="Paneles" Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="*" ColumnSpacing="18" RowSpacing="12">
+  <Grid x:Name="ListaPanel" RowDefinitions="Auto,*" RowSpacing="10">
+   <Label x:Name="Conteo" Text="Registros" FontAttributes="Bold" />
+   <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnSeleccionar">
+    <CollectionView.EmptyView><Label Text="No hay registros para mostrar." Padding="10" /></CollectionView.EmptyView>
+    <CollectionView.ItemTemplate><DataTemplate><Border Margin="0,0,0,8" Padding="14" BackgroundColor="White" Stroke="#DFE4EB" StrokeShape="RoundRectangle 10"><VerticalStackLayout Spacing="4"><Label Text="{Binding Nombre}" FontAttributes="Bold" /><Label Text="{Binding Lugar}" FontSize="13" /><Label Text="{Binding Id, StringFormat='Registro #{0}'}" FontSize="12" TextColor="#64748B" /></VerticalStackLayout></Border></DataTemplate></CollectionView.ItemTemplate>
+   </CollectionView>
+  </Grid>
+  <ScrollView x:Name="FormularioPanel" Grid.Column="1"><VerticalStackLayout Spacing="7" Padding="0,0,6,20">
+   <Label x:Name="TituloFormulario" Text="Nuevo registro" FontSize="20" FontAttributes="Bold" />
+   <Label Text="Nombre del evento" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FNombre" Placeholder="Nombre del evento" /><Label Text="Descripción" FontAttributes="Bold" FontSize="13" /><Editor x:Name="FDescripcion" Placeholder="Descripción" HeightRequest="90" /><Label Text="Fecha" FontAttributes="Bold" FontSize="13" /><DatePicker x:Name="FFecha" Format="dd/MM/yyyy" /><Label Text="Hora HH:mm" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FHora" Placeholder="Hora HH:mm" /><Label Text="Lugar" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FLugar" Placeholder="Lugar" /><Label Text="Responsable" FontAttributes="Bold" FontSize="13" /><Entry x:Name="FResponsable" Placeholder="Responsable" /><Label Text="Tipo" FontAttributes="Bold" FontSize="13" /><Picker x:Name="FTipo" Title="Tipo"><Picker.Items><x:String>Club</x:String><x:String>Académico</x:String></Picker.Items></Picker>
+   <Label x:Name="Mensaje" TextColor="#82091E" />
+   <Button Text="Guardar" Clicked="OnGuardar" /><Button Text="Nuevo / limpiar" BackgroundColor="#008B9B" Clicked="OnNuevo" />
+   <Button Text="Eliminar seleccionado" BackgroundColor="#455465" Clicked="OnEliminar" />
+  </VerticalStackLayout></ScrollView>
+ </Grid>
+</Grid></ContentPage>

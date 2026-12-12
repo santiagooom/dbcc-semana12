@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DBCC.MainPage" Title="DBCC · Inicio">
+<ScrollView><VerticalStackLayout Padding="26" Spacing="16" MaximumWidthRequest="850" HorizontalOptions="Fill">
+ <Label Text="CLUB DE NEGOCIOS DIGITALES · UDLA" FontSize="13" TextColor="#008B9B" />
+ <Label x:Name="Saludo" FontSize="30" FontAttributes="Bold" />
+ <Label Text="Todo lo que necesitas para coordinar el club" FontSize="18" />
+ <Border BackgroundColor="White" Stroke="#DDE2E8" Padding="20" StrokeShape="RoundRectangle 14"><VerticalStackLayout Spacing="10">
+ <Label Text="Resumen de actividades" FontSize="20" FontAttributes="Bold" /><Label x:Name="Resumen" />
+ </VerticalStackLayout></Border>
+ <Button Text="Miembros" Clicked="OnMiembros" /><Button Text="Actividades" Clicked="OnActividades" />
+ <Button Text="Eventos" Clicked="OnEventos" /><Button Text="Participación" Clicked="OnParticipacion" />
+ <Label x:Name="Mensaje" TextColor="#82091E" /><Button Text="Cerrar sesión" BackgroundColor="#455465" Clicked="OnSalir" />
+ <Label Text="Los registros de demostración son ficticios. Los datos se guardan en este dispositivo." FontSize="13" TextColor="#64748B" />
+</VerticalStackLayout></ScrollView></ContentPage>
