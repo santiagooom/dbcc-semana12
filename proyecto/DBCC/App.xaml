@@ -8,5 +8,6 @@
  <Style TargetType="Editor"><Setter Property="TextColor" Value="#182B3A" /><Setter Property="BackgroundColor" Value="White" /></Style>
  <Style TargetType="Picker"><Setter Property="TextColor" Value="#182B3A" /><Setter Property="TitleColor" Value="#64748B" /><Setter Property="BackgroundColor" Value="White" /></Style>
  <Style TargetType="DatePicker"><Setter Property="TextColor" Value="#182B3A" /><Setter Property="BackgroundColor" Value="White" /></Style>
+ <Style TargetType="SearchBar"><Setter Property="TextColor" Value="#182B3A" /><Setter Property="PlaceholderColor" Value="#526477" /><Setter Property="BackgroundColor" Value="White" /></Style>
  <Style TargetType="Button"><Setter Property="BackgroundColor" Value="{StaticResource Vino}" /><Setter Property="TextColor" Value="White" /><Setter Property="CornerRadius" Value="10" /><Setter Property="MinimumHeightRequest" Value="44" /><Setter Property="Margin" Value="2" /></Style>
 </ResourceDictionary></Application.Resources></Application>
